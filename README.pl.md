@@ -70,11 +70,34 @@ Motyw używa czcionki [Manrope](https://fonts.google.com/specimen/Manrope), a je
 https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap
 ```
 
-Czcionka jest wtedy pobierana z serwerów Google.
+Zasób panelu działa tylko na dashboardach. Żeby czcionka była wszędzie, także w ustawieniach, wczytaj ją jako moduł:
+
+1. Utwórz plik `/config/www/mw-theme/mw-font.js`:
+
+```js
+const href = "https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap";
+if (!document.querySelector(`link[href="${href}"]`)) {
+  const link = document.createElement("link");
+  link.rel = "stylesheet";
+  link.href = href;
+  document.head.append(link);
+}
+```
+
+2. Dopisz go w `configuration.yaml`, zostawiając moduły, które już masz, i zrestartuj Home Assistanta:
+
+```yaml
+frontend:
+  themes: !include_dir_merge_named themes
+  extra_module_url:
+    - /local/mw-theme/mw-font.js
+```
+
+W obu przypadkach czcionka jest pobierana z serwerów Google.
 
 ### Efekty card-mod
 
-Po instalacji card-mod dochodzi rozmycie kart, podświetlenie po najechaniu, nagłówki sekcji wielkimi literami i gradient menu. Żeby działało też w menu bocznym, wczytaj card-mod jako moduł i zrestartuj Home Assistanta:
+Po instalacji card-mod dochodzi rozmycie kart, podświetlenie po najechaniu, zaokrąglone komunikaty, nagłówki sekcji wielkimi literami oraz gradient i czcionka menu. Żeby działało też w menu bocznym, wczytaj card-mod jako moduł i zrestartuj Home Assistanta:
 
 ```yaml
 frontend:
@@ -97,10 +120,13 @@ Większość kolorów wynika z kilku zmiennych w sekcji **Palette** na początku
 | `mw-surface` | `#141416` | Okna, tabele i inne powierzchnie |
 | `mw-text` | `#e4e4e7` | Główny tekst |
 | `mw-text-2` | `#a6a6ab` | Tekst drugorzędny |
-| `mw-radius` | `12px` | Zaokrąglenie kart |
+| `mw-glass` | `rgba(22, 22, 25, 0.62)` | Półprzezroczyste tło kart |
+| `mw-backdrop` | gradient | Poświata w tle |
+| `mw-radius` | `12px` | Zaokrąglenie kart, menu i komunikatów |
+| `mw-radius-xs`, `-s`, `-m`, `-l` | `6px`, `8px`, `10px`, `16px` | Zaokrąglenie dymków, kontrolek, plakietek i okien |
 | `mw-font` | Manrope, Inter, systemowa | Czcionka |
 
-`mw-accent` i `mw-accent-rgb` zmieniaj zawsze razem. Przy pełnej zmianie koloru popraw też odcienie `ha-color-primary-*`. Poświatę w tle ustawiają `lovelace-background` i `view-background`.
+`mw-accent` i `mw-accent-rgb` zmieniaj zawsze razem. Przy pełnej zmianie koloru popraw też odcienie `ha-color-primary-*`.
 
 Aktualizacja nadpisuje plik, więc zachowaj kopię swoich zmian.
 

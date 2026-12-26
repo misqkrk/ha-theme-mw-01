@@ -70,11 +70,34 @@ The theme uses [Manrope](https://fonts.google.com/specimen/Manrope) when it is a
 https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap
 ```
 
-This loads the font from Google's servers.
+A dashboard resource works only on dashboards. To use the font everywhere, including Settings, load it as a frontend module instead:
+
+1. Create `/config/www/mw-theme/mw-font.js`:
+
+```js
+const href = "https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap";
+if (!document.querySelector(`link[href="${href}"]`)) {
+  const link = document.createElement("link");
+  link.rel = "stylesheet";
+  link.href = href;
+  document.head.append(link);
+}
+```
+
+2. Add it to `configuration.yaml`, keeping any modules you already have, and restart Home Assistant:
+
+```yaml
+frontend:
+  themes: !include_dir_merge_named themes
+  extra_module_url:
+    - /local/mw-theme/mw-font.js
+```
+
+Both methods load the font from Google's servers.
 
 ### card-mod effects
 
-Install card-mod to get the glass blur, card hover, uppercase section headings and sidebar gradient. To style the sidebar as well as dashboards, load card-mod as a frontend module and restart Home Assistant:
+Install card-mod to get the glass blur, card hover, rounded alerts, uppercase section headings, and the sidebar gradient and font. To style the sidebar as well as dashboards, load card-mod as a frontend module and restart Home Assistant:
 
 ```yaml
 frontend:
@@ -97,10 +120,13 @@ Most colors come from a few variables in the **Palette** section at the top of t
 | `mw-surface` | `#141416` | Dialogs, tables and other surfaces |
 | `mw-text` | `#e4e4e7` | Main text |
 | `mw-text-2` | `#a6a6ab` | Secondary text |
-| `mw-radius` | `12px` | Card corner radius |
+| `mw-glass` | `rgba(22, 22, 25, 0.62)` | Semi-transparent card background |
+| `mw-backdrop` | gradient | Background glow |
+| `mw-radius` | `12px` | Card, menu and alert corner radius |
+| `mw-radius-xs`, `-s`, `-m`, `-l` | `6px`, `8px`, `10px`, `16px` | Corner radius of tooltips, controls, badges and dialogs |
 | `mw-font` | Manrope, Inter, system | Font |
 
-Always change `mw-accent` and `mw-accent-rgb` together. For a full recolor, also update the `ha-color-primary-*` shades. The background glow is set in `lovelace-background` and `view-background`.
+Always change `mw-accent` and `mw-accent-rgb` together. For a full recolor, also update the `ha-color-primary-*` shades.
 
 An update overwrites the file, so keep a copy of your changes.
 

@@ -1,5 +1,5 @@
 # mw_01 - dark theme for Home Assistant
-# Version: 1.0.0
+# Version: 1.0.1
 # https://github.com/misqkrk/ha-theme-mw-01
 # License: MIT
 
@@ -7,14 +7,19 @@ mw_01:
   # ===== card-mod: glass, headings, hover =====
   card-mod-theme: mw_01
   card-mod-card: |
-    :host(:not(.type-heading)) ha-card {
+    :host(:not(.type-heading)) ha-card:not(.text-only) {
       backdrop-filter: blur(18px) saturate(140%);
       -webkit-backdrop-filter: blur(18px) saturate(140%);
       transition: border-color 0.2s ease, background-color 0.2s ease;
     }
-    :host(:not(.type-heading)) ha-card:hover {
+    :host(:not(.type-heading)) ha-card:not(.text-only):hover {
       border-color: rgba(255, 255, 255, 0.10);
       background-color: rgba(25, 25, 28, 0.64);
+    }
+    /* alerts (ha-alert) - same corner radius as cards */
+    ha-markdown,
+    ha-alert {
+      --ha-border-radius-sm: var(--mw-radius);
     }
     :host(.type-heading) ha-card {
       text-transform: uppercase;
@@ -30,6 +35,7 @@ mw_01:
     }
   card-mod-sidebar: |
     :host {
+      font-family: var(--ha-font-family-body);
       background: linear-gradient(180deg, rgba(70, 110, 160, 0.16) 0%, rgba(70, 110, 160, 0.07) 45%, rgba(40, 140, 150, 0.06) 100%), #060607 !important;
     }
   modes:
@@ -52,7 +58,13 @@ mw_01:
       mw-text-2: "#a6a6ab"
       mw-text-3: "#636368"
       mw-icon: "#8e8e93"
+      mw-glass: "rgba(22, 22, 25, 0.62)"
+      mw-backdrop: "radial-gradient(60% 45% at 0% 45%, rgba(214, 120, 60, 0.16) 0%, transparent 70%), radial-gradient(55% 40% at 100% 20%, rgba(70, 110, 160, 0.14) 0%, transparent 70%), radial-gradient(60% 45% at 100% 85%, rgba(40, 140, 150, 0.12) 0%, transparent 70%), radial-gradient(50% 35% at 10% 100%, rgba(120, 90, 160, 0.10) 0%, transparent 70%), #060607 fixed"
+      mw-radius-xs: "6px"
+      mw-radius-s: "8px"
+      mw-radius-m: "10px"
       mw-radius: "12px"
+      mw-radius-l: "16px"
       mw-font: "'Manrope', 'Inter', system-ui, -apple-system, sans-serif"
 
       # ===== Typography =====
@@ -96,8 +108,8 @@ mw_01:
       rgb-primary-background-color: "5, 5, 5"
       secondary-background-color: "var(--mw-surface)"
       rgb-secondary-background-color: "20, 20, 22"
-      lovelace-background: "radial-gradient(60% 45% at 0% 45%, rgba(214, 120, 60, 0.16) 0%, transparent 70%), radial-gradient(55% 40% at 100% 20%, rgba(70, 110, 160, 0.14) 0%, transparent 70%), radial-gradient(60% 45% at 100% 85%, rgba(40, 140, 150, 0.12) 0%, transparent 70%), radial-gradient(50% 35% at 10% 100%, rgba(120, 90, 160, 0.10) 0%, transparent 70%), #060607 fixed"
-      view-background: "radial-gradient(60% 45% at 0% 45%, rgba(214, 120, 60, 0.16) 0%, transparent 70%), radial-gradient(55% 40% at 100% 20%, rgba(70, 110, 160, 0.14) 0%, transparent 70%), radial-gradient(60% 45% at 100% 85%, rgba(40, 140, 150, 0.12) 0%, transparent 70%), radial-gradient(50% 35% at 10% 100%, rgba(120, 90, 160, 0.10) 0%, transparent 70%), #060607 fixed"
+      lovelace-background: "var(--mw-backdrop)"
+      view-background: "var(--mw-backdrop)"
       divider-color: "var(--mw-border)"
       outline-color: "var(--mw-border-strong)"
       outline-hover-color: "rgba(255, 255, 255, 0.2)"
@@ -199,7 +211,7 @@ mw_01:
       md-sys-color-scrim: "#000000"
       md-sys-color-shadow: "#000000"
       md-menu-container-color: "var(--mw-surface-2)"
-      md-menu-container-shape: "12px"
+      md-menu-container-shape: "var(--mw-radius)"
       md-menu-container-elevation: "0"
       md-menu-item-selected-container-color: "var(--mw-press)"
       md-list-container-color: "transparent"
@@ -214,7 +226,7 @@ mw_01:
       md-list-item-pressed-state-layer-opacity: "0.09"
       md-focus-ring-color: "rgba(var(--mw-accent-rgb), 0.6)"
       md-dialog-container-color: "var(--mw-surface)"
-      md-dialog-container-shape: "16px"
+      md-dialog-container-shape: "var(--mw-radius-l)"
       md-dialog-headline-color: "var(--mw-text)"
       md-dialog-supporting-text-color: "var(--mw-text-2)"
 
@@ -233,8 +245,8 @@ mw_01:
       mdc-dialog-scrim-color: "rgba(0, 0, 0, 0.7)"
       mdc-dialog-heading-ink-color: "var(--mw-text)"
       mdc-dialog-content-ink-color: "var(--mw-text-2)"
-      mdc-shape-medium: "8px"
-      mdc-shape-small: "8px"
+      mdc-shape-medium: "var(--mw-radius-s)"
+      mdc-shape-small: "var(--mw-radius-s)"
       mdc-select-fill-color: "var(--mw-surface-2)"
       mdc-select-ink-color: "var(--mw-text)"
       mdc-select-label-ink-color: "var(--mw-text-2)"
@@ -258,23 +270,23 @@ mw_01:
 
       # ===== Border radius =====
       ha-border-radius-sm: "4px"
-      ha-border-radius-md: "6px"
-      ha-border-radius-lg: "8px"
-      ha-border-radius-xl: "10px"
-      ha-border-radius-2xl: "12px"
+      ha-border-radius-md: "var(--mw-radius-xs)"
+      ha-border-radius-lg: "var(--mw-radius-s)"
+      ha-border-radius-xl: "var(--mw-radius-m)"
+      ha-border-radius-2xl: "var(--mw-radius)"
       ha-border-radius-3xl: "14px"
-      ha-border-radius-4xl: "16px"
-      ha-border-radius-6xl: "16px"
-      ha-border-radius-pill: "10px"
+      ha-border-radius-4xl: "var(--mw-radius-l)"
+      ha-border-radius-6xl: "var(--mw-radius-l)"
+      ha-border-radius-pill: "var(--mw-radius-m)"
       ha-tile-border-radius: "var(--mw-radius)"
-      ha-badge-border-radius: "10px"
-      ha-control-border-radius: "8px"
-      ha-dialog-border-radius: "16px"
+      ha-badge-border-radius: "var(--mw-radius-m)"
+      ha-control-border-radius: "var(--mw-radius-s)"
+      ha-dialog-border-radius: "var(--mw-radius-l)"
 
       # ===== Cards =====
       card-background-color: "#1c1c1f"
       rgb-card-background-color: "20, 20, 22"
-      ha-card-background: "rgba(22, 22, 25, 0.62)"
+      ha-card-background: "var(--mw-glass)"
       ha-card-border-radius: "var(--mw-radius)"
       ha-card-border-color: "var(--mw-border)"
       ha-card-border-width: "1px"
@@ -286,13 +298,13 @@ mw_01:
       ha-dialog-header-background: "var(--mw-surface)"
       dialog-box-shadow: "none"
       tile-color: "var(--mw-accent)"
-      orange-color: "rgba(227, 163, 79, 0.45)"
+      orange-color: "#e3a34f"
       tile-info-primary-color: "var(--mw-text)"
       tile-info-secondary-color: "var(--mw-text-2)"
       ha-tile-info-primary-color: "var(--mw-text)"
       ha-tile-info-secondary-color: "var(--mw-text-2)"
       tile-info-secondary-font-weight: "500"
-      ha-badge-background-color: "rgba(22, 22, 25, 0.62)"
+      ha-badge-background-color: "var(--mw-glass)"
       ha-badge-border-color: "var(--mw-border)"
       badge-color: "var(--mw-surface-3)"
       markdown-code-background-color: "var(--mw-surface-2)"
@@ -309,7 +321,7 @@ mw_01:
       md-filter-chip-selected-container-color: "rgba(var(--mw-accent-rgb), 0.18)"
       ha-tooltip-background-color: "var(--mw-surface-4)"
       ha-tooltip-text-color: "var(--mw-text)"
-      ha-tooltip-border-radius: "6px"
+      ha-tooltip-border-radius: "var(--mw-radius-xs)"
       paper-tooltip-background: "var(--mw-surface-4)"
       paper-tooltip-text-color: "var(--mw-text)"
       paper-item-icon-color: "var(--mw-icon)"
@@ -401,7 +413,7 @@ mw_01:
       codemirror-atom: "#84a6cc"
 
       # ===== Bubble Card =====
-      bubble-main-background-color: "rgba(22, 22, 25, 0.62)"
+      bubble-main-background-color: "var(--mw-glass)"
       bubble-secondary-background-color: "var(--mw-surface-2)"
       bubble-accent-color: "var(--mw-accent)"
       bubble-light-color: "var(--mw-accent)"
@@ -409,7 +421,7 @@ mw_01:
       bubble-border: "1px solid var(--mw-border)"
       bubble-box-shadow: "none"
       bubble-icon-background-color: "var(--mw-surface-2)"
-      bubble-button-main-background-color: "rgba(22, 22, 25, 0.62)"
+      bubble-button-main-background-color: "var(--mw-glass)"
       bubble-button-icon-background-color: "var(--mw-surface-2)"
       bubble-pop-up-background-color: "rgba(14, 14, 16, 0.88)"
       bubble-pop-up-main-background-color: "var(--mw-surface)"
@@ -422,16 +434,16 @@ mw_01:
       mush-spacing: "12px"
       mush-border-radius: "var(--mw-radius)"
       mush-icon-size: "40px"
-      mush-icon-border-radius: "10px"
+      mush-icon-border-radius: "var(--mw-radius-m)"
       mush-control-height: "40px"
-      mush-control-border-radius: "8px"
+      mush-control-border-radius: "var(--mw-radius-s)"
       mush-card-primary-font-size: "15px"
       mush-card-primary-font-weight: "600"
       mush-card-secondary-font-size: "13px"
       mush-card-secondary-font-weight: "500"
       mush-chip-height: "34px"
-      mush-chip-border-radius: "10px"
-      mush-chip-background: "rgba(22, 22, 25, 0.62)"
+      mush-chip-border-radius: "var(--mw-radius-m)"
+      mush-chip-background: "var(--mw-glass)"
       mush-chip-font-size: "13px"
       mush-title-font-size: "22px"
       mush-title-font-weight: "700"
