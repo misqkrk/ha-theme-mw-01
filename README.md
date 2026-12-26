@@ -35,11 +35,22 @@ frontend:
 
 ### 2. Add the theme
 
-**As a custom repository (HACS or the Home Assistant Marketplace)**
+#### Marketplace or HACS (recommended)
 
-Add `https://github.com/misqkrk/ha-theme-mw-01` as a custom repository of type **Theme**, then download **mw_01**.
+[![Open your Home Assistant instance and open this theme in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=misqkrk&repository=ha-theme-mw-01&category=theme)
 
-**Manually**
+Click the button, confirm adding the repository and install the theme. The button opens the Marketplace on Home Assistant 2026.11 or newer, and HACS on older versions. The Marketplace needs a connected GitHub account to add a repository that is not in its catalog.
+
+If the button does not work:
+
+- **Marketplace (2026.11 or newer):** go to **Settings > Marketplace > Add from link**, paste the address below and install the theme.
+- **HACS (2026.10 or older):** open **HACS > three-dot menu > Custom repositories**, paste the address, choose the type **Theme**, then download **mw_01**.
+
+```text
+https://github.com/misqkrk/ha-theme-mw-01
+```
+
+#### Manual
 
 Copy [`themes/mw_01.yaml`](themes/mw_01.yaml) to `/config/themes/mw_01/mw_01.yaml`.
 

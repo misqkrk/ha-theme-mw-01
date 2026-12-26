@@ -35,11 +35,22 @@ frontend:
 
 ### 2. Dodaj motyw
 
-**Jako własne repozytorium (HACS albo Marketplace w Home Assistant)**
+#### Marketplace albo HACS (zalecane)
 
-Dodaj `https://github.com/misqkrk/ha-theme-mw-01` jako własne repozytorium typu **Motyw** i pobierz **mw_01**.
+[![Otwórz ten motyw w swoim Home Assistancie.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=misqkrk&repository=ha-theme-mw-01&category=theme)
 
-**Ręcznie**
+Kliknij przycisk, potwierdź dodanie repozytorium i zainstaluj motyw. W Home Assistancie 2026.11 i nowszym przycisk otwiera Marketplace, a w starszych wersjach HACS. Marketplace wymaga połączonego konta GitHub, żeby dodać repozytorium spoza katalogu.
+
+Jeśli przycisk nie zadziała:
+
+- **Marketplace (2026.11 i nowsze):** wejdź w **Ustawienia > Marketplace > Dodaj z linku**, wklej adres poniżej i zainstaluj motyw.
+- **HACS (2026.10 i starsze):** otwórz **HACS > menu z trzema kropkami > Własne repozytoria**, wklej adres, wybierz typ **Motyw** i pobierz **mw_01**.
+
+```text
+https://github.com/misqkrk/ha-theme-mw-01
+```
+
+#### Ręcznie
 
 Skopiuj [`themes/mw_01.yaml`](themes/mw_01.yaml) do `/config/themes/mw_01/mw_01.yaml`.
 
